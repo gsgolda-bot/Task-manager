@@ -15,7 +15,8 @@ mongoose
   .then(() => console.log("MongoDB connected ✅"))
   .catch((err) => console.log("DB ERROR:", err.message));
 
-app.get("/", (req, res) => res.send("API is running"));
+app.get("/", (req, res) => res.send("API is runn0ing"));
+app.get("/api/health", (req, res) => res.json({ ok: true }));
 
 app.use("/api/auth", require("./routes/authRoutes"));
 app.use("/api/tasks", require("./routes/taskRoutes"));
