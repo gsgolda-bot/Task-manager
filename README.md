@@ -2,7 +2,7 @@
 
 A full-stack task management app with authentication, task CRUD, and real-time updates.
 
-**Live demo:** https://your-app.vercel.app
+**Live demo:** [https://your-app.vercel.app](https://goldastephe-task-manager.vercel.app/)
 **Backend API:** https://your-api.onrender.com
 
 ## Features
