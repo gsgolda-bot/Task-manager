@@ -6,9 +6,9 @@
   --text: #2C1B0E;
   --card: #ffffff;
 
-  --todo: #B9AEDC;      /* powder blue */
-  --progress: #A9C2D9;  /* sage mist */
-  --done: #A9B7A3;      /* lavender */
+  --todo: #B9AEDC;      /* lavender */
+  --progress: #A9C2D9;  /* blue */
+  --done: #A9B7A3;      /* sage green */
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
