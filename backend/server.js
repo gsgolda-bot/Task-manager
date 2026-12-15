@@ -11,13 +11,17 @@ app.use(cors());          // lets the frontend talk to us
 app.use(express.json());  // lets us read JSON sent by the frontend
 
 mongoose
-  .connect(process.env.MONGO_URI)
+  .connect(process.env.MONGO_URI, { serverSelectionTimeoutMS: 10000 })
   .then(() => console.log("MongoDB connected ✅"))
   .catch((err) => console.log("DB ERROR:", err.message));
 
 app.get("/", (req, res) => res.send("API is runn0ing"));
-app.get("/api/health", (req, res) => res.json({ ok: true }));
-
+app.get("/api/health", (req, res) =>
+  res.json({
+    ok: true,
+    db: mongoose.connection.readyState === 1 ? "connected" : "NOT connected",
+  })
+);
 app.use("/api/auth", require("./routes/authRoutes"));
 app.use("/api/tasks", require("./routes/taskRoutes"));
 

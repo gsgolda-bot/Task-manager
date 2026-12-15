@@ -42,7 +42,7 @@ router.post("/register", async (req, res) => {
       token: makeToken(user._id),
     });
   } catch (error) {
-    console.log("LOGIN/REGISTER ERROR:", error.message); // shows the real reason in terminal
+    console.log("AUTH ERROR:", error.message);
     res.status(500).json({ message: "Server error" });
   }
 });
@@ -65,7 +65,7 @@ router.post("/login", async (req, res) => {
       res.status(401).json({ message: "Invalid email or password" });
     }
   } catch (error) {
-    console.log("LOGIN/REGISTER ERROR:", error.message); // shows the real reason in terminal
+    console.log("AUTH ERROR:", error.message);
     res.status(500).json({ message: "Server error" });
   }
 });
